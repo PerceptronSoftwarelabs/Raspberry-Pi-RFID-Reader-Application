@@ -1,0 +1,17 @@
+mqtt:
+  broker: "broker.emqx.io"
+  port: 1883
+  topic: "NewTopic"
+  client_id_prefix: "publish-"
+
+serial:
+  port: "COM3"
+  baudrate: 115200
+
+buffer:
+  limit: 200
+  pending_file: "pending_tag_batches.jsonl"
+
+devices:
+  pubDeviceID: null
+  subDeviceID: null

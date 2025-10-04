@@ -1,0 +1,4 @@
+pip install paho-mqtt==1.6.1
+# install this version only as its stable and works with the code,
+pip install pyyaml
+#for config yaml file
