@@ -145,6 +145,8 @@ def load_batches_from_file():
     except Exception as e:
         print(f"[File Error] Could not load batches: {e}")
         return []
+    
+
 
 def save_batches_to_file(batches):
     try:
@@ -156,12 +158,16 @@ def save_batches_to_file(batches):
     except Exception as e:
         print(f"[File Error] Could not save batches: {e}")
 
+
+
 def prune_buffer_if_needed(batches):
     if len(batches) > BUFFER_LIMIT:
         to_keep = BUFFER_LIMIT // 2
         print(f"[Prune] Buffer exceeded {BUFFER_LIMIT}, pruning oldest {len(batches) - to_keep} batches.")
         batches = batches[-to_keep:]
     return batches
+
+
 
 def save_tags_batch_to_file(tag_details_batch):
     if not tag_details_batch:
@@ -176,6 +182,8 @@ def save_tags_batch_to_file(tag_details_batch):
         batches = prune_buffer_if_needed(batches)
         save_batches_to_file(batches)
 
+
+
 def publisher_thread():
     global mqtt_client_global
     while not shutdown_event.is_set():
@@ -186,6 +194,8 @@ def publisher_thread():
             time.sleep(1)
             continue
 
+
+
         latest_batch_entry = batches[-1]
         if not latest_batch_entry or "batch" not in latest_batch_entry:
             with file_lock:
@@ -193,6 +203,8 @@ def publisher_thread():
                 save_batches_to_file(batches)
             time.sleep(1)
             continue
+
+
 
         tag_details_to_publish = latest_batch_entry["batch"]
 
@@ -226,6 +238,8 @@ def publisher_thread():
             time.sleep(2)
     print("Publisher thread exiting gracefully.")
 
+
+
 def Inventory(cycle_count):
     global ser
     if shutdown_event.is_set():
@@ -234,6 +248,8 @@ def Inventory(cycle_count):
     crc = crc16(cmd)
     cmd.append(crc[0])
     cmd.append(crc[1])
+
+
 
     try:
         ser.reset_output_buffer()
@@ -250,6 +266,8 @@ def Inventory(cycle_count):
         print("Attempting to re-open serial port...")
         ser = open_serial()
         return
+    
+    
 
     totalTagsRead = 0
     if len(res) > 5:
